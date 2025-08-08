@@ -54,6 +54,45 @@
       , blast: 'text-3xl'
     }
 
+    const buttonVariants = {
+      default: 'bg-(--background)',
+      primary: 'bg(--primary)'
+    }
+
+    function Button({
+      children,
+      variant = 'default',
+      className,
+      ...props
+    }) {
+      return (
+        <Text
+          as="button"
+          variant="heading"
+          className={`
+            flex items-center justify-center rounded-xl
+            p-3 cursor-pointer text-[var(--text)]
+            bg-[linear-gradient(var(--gradient))]
+            hover:bg-[linear-gradient(var(--gradient-hover))]
+            shadow-[var(--shadow)]
+            ${buttonVariants[variant]}
+            ${className || ''}
+          `}
+          {...props}
+        >
+          {children}
+        </Text>
+      );
+    }
+
+    function Card({children, className, ...props}) {
+      return (
+        <div className="bg-(--background) shadow-(--shadow) rounded-2xl ${className ? className : ''}">
+            ${children}
+        </div>
+      )
+    }
+
     function Text({
         as = 'span'
         , variant = 'default'
@@ -74,7 +113,6 @@
     const App = () => {
         return (
             <main className="py-28 px-4">
-              <Text>Olá mundo</Text>
             </main>
         )
     }
